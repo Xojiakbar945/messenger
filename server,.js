@@ -60,6 +60,7 @@ io.on('connection', (socket) => {
         activeUsers = activeUsers.filter(user => user.socketId !== socket.id)
         io.emit('get-users', activeUsers)
     })
+
     socket.on('send-message', (data) => {
         const { receiverId } = data;
         const user = activeUsers.find(user => user.userId === receiverId);
@@ -67,6 +68,15 @@ io.on('connection', (socket) => {
             io.to(user.socketId).emit('answer-message', data)
         }
     })
+
+    socket.on('deleted-message', (data) => {
+        const { receiverId } = data;
+        const user = activeUsers.find(user => user.userId === receiverId);
+        if (user) {
+            io.to(user.socketId).emit('delete-message', data)
+        }
+    })
+
 })
 
 

@@ -71,6 +71,7 @@ const messageCtrl = {
         }
     },
     UpdateMessage: async (req, res) => {
+        
         try {
             const { id } = req.params;
 
@@ -106,14 +107,10 @@ const messageCtrl = {
                         }
                     })
                 }
+            } 
 
-
-
-                const updatedMessage = await Message.findByIdAndUpdate(id, req.body, { new: true })
-                res.status(200).json({ message: 'Message updated', message: updatedMessage });
-            } else {
-                res.status(401).json({ message: 'Not allowed' });
-            }
+            const updatedMessage = await Message.findByIdAndUpdate(id, req.body, { new: true })
+            res.status(200).json({ message: 'Message updated', message: updatedMessage });
 
         } catch (error) {
             res.status(503).json({ message: error.message });

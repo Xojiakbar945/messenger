@@ -29,8 +29,8 @@ const authCtrl = {
             const token = JWT.sign(userData, JWT_SECRET_KEY, { expiresIn: '8h' });
             res.status(201).json({ message: 'sign up successfully', user: userData, token });
         } catch (error) {
-            res.status(503).json({ message: error.message });
             console.log(error);
+            res.status(503).json({ message: error.message });
         }
     },
     login: async (req, res) => {
